@@ -2,38 +2,43 @@
 
 AI-native statistical analysis and reproducibility platform for scientific research.
 
-V1 已形成完整闭环：
+[![CI](https://github.com/flupke91/ResearchStat-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/flupke91/ResearchStat-AI/actions/workflows/ci.yml)
+
+[English](docs/README.en.md) | [简体中文](docs/README.zh-CN.md) | [日本語](docs/README.ja.md)
+
+## What It Does
+
+ResearchStat AI turns a natural-language analysis request into a protocol-bound,
+human-reviewed, cross-engine validated, and fully audited statistical workflow.
 
 ```text
-AI 规划
-  -> Protocol 绑定
-  -> 人工 Review
-  -> Python/R 双引擎
-  -> 交叉验证
-  -> Audit Trail
-  -> 出版级 Figure
+AI planning
+  -> Protocol binding
+  -> Human review
+  -> Python/R engines
+  -> Cross-engine validation
+  -> Audit trail
+  -> Publication figures
 ```
 
-## 核心能力
+## Core Features
 
-- Protocol Registry：YAML 定义方法、假设、posthoc、alpha、缺失值策略和效应量。
-- AI Planner：自然语言转结构化计划，只能从 Registry 选择协议。
-- Human Review：分析前接受或覆盖推荐协议，记录 `(recommended, accepted, reason)`。
-- Multi Engine：同一请求可在 Python 和 R 上执行，并做交叉验证。
-- Validation：NIST StRD、R 官方 datasets、边界数据，连续统计量容差 `1e-8`，p 值容差 `1e-6`。
-- Audit Trail：每次分析生成 `analysis_record.json`。
-- Figure Engine：SVG 可编辑、PDF、TIFF 300 DPI，支持 scatter、boxplot、violin、survival。
-- Privacy：字段脱敏、标识符哈希、临时目录自动清理。
-- MCP：stdio、sse、streamable-http 三种 transport。
+- Protocol Registry: YAML-defined methods, assumptions, posthoc, alpha, missing-data policy, and effect sizes.
+- AI Planner: natural language to a structured plan, restricted to registered protocols.
+- Human Review: accept or override a recommendation and record the reason.
+- Multi Engine: same request on Python and R with numeric tolerance checks.
+- Audit Trail: `analysis_record.json` for every analysis.
+- Figure Engine: editable SVG, PDF, TIFF at 300 DPI, with scatter, boxplot, violin, and survival plots.
+- Privacy: field masking, identifier hashing, and temporary-workspace cleanup.
+- MCP: stdio, SSE, and streamable-http transports.
 
-## 安装
+## Quick Start
 
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -e ".[figure,test,mcp]"
+.\.venv\Scripts\python.exe -m pytest -q
 ```
-
-## 快速开始
 
 ```python
 import pandas as pd
@@ -54,34 +59,13 @@ output = run_analysis_workflow(
 print(output["result"].model_dump())
 ```
 
-## MCP
+## Documentation
 
-```powershell
-.\.venv\Scripts\python.exe -m researchstat.mcp.cli --transport stdio
-.\.venv\Scripts\python.exe -m researchstat.mcp.cli --transport streamable-http --port 8000
-```
-
-暴露工具：
-
-- `list_protocols`
-- `plan_analysis`
-- `execute_analysis`
-- `render_figure`
-
-## 测试
-
-```powershell
-.\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe benchmarks\run_performance.py
-```
-
-## 文档
-
-- 项目计划：`PROJECT_PLAN.md`
-- 竞品调研：`docs/RESEARCH_LESSONS.md`
-- 开源生态：`docs/ECOSYSTEM.md`
-- V1 验收：`docs/V1_ACCEPTANCE.md`
+- Project plan: `PROJECT_PLAN.md`
+- V1 acceptance: `docs/V1_ACCEPTANCE.md`
+- Research lessons: `docs/RESEARCH_LESSONS.md`
+- Open source ecosystem: `docs/ECOSYSTEM.md`
 
 ## License
 
-MIT，详见 `LICENSE`。第三方依赖许可证见 `NOTICE`。
+MIT. See `LICENSE`; third-party licenses are listed in `NOTICE`.
