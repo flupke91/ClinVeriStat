@@ -64,7 +64,7 @@ AI 规划
 
 - SVG：[boxplot_figure.svg](docs/images/boxplot/boxplot_figure.svg)
 - PDF：[boxplot_figure.pdf](docs/images/boxplot/boxplot_figure.pdf)
-- TIFF：[boxplot_figure.tiff](docs/images/boxplot/boxplot_figure.tiff)
+- TIFF（300 dpi 原图）：[boxplot_figure.tiff](https://github.com/flupke91/ResearchStat-AI/releases/download/figure-samples-v1/boxplot_figure.tiff)
 - 图表规格：[boxplot_figure_spec.json](docs/images/boxplot/boxplot_figure_spec.json)
 
 ### 回归 scatter
@@ -75,7 +75,7 @@ AI 规划
 
 - SVG：[scatter_figure.svg](docs/images/scatter/scatter_figure.svg)
 - PDF：[scatter_figure.pdf](docs/images/scatter/scatter_figure.pdf)
-- TIFF：[scatter_figure.tiff](docs/images/scatter/scatter_figure.tiff)
+- TIFF（300 dpi 原图）：[scatter_figure.tiff](https://github.com/flupke91/ResearchStat-AI/releases/download/figure-samples-v1/scatter_figure.tiff)
 
 ### Audit Trail 示例
 

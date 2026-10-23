@@ -7,3 +7,15 @@ build/
 dist/
 .coverage
 htmlcov/
+
+# ===== 生成的图形输出 =====
+# 300 dpi TIFF 单张就 10MB 上下，入库会让 clone 变成 35MB。
+# 出版级样例统一托管在 Release `figure-samples-v1`，仓库只留 SVG/PDF/PNG 预览。
+*.tiff
+*.tif
+
+# ===== 运行产物 =====
+out/
+outputs/
+*.log
+.DS_Store

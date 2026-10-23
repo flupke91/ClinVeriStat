@@ -577,7 +577,7 @@ V1 规划流程：
   - `requirements.lock`
   - `examples/figures/prototype_figure.svg`
   - `examples/figures/prototype_figure.pdf`
-  - `examples/figures/prototype_figure.tiff`
+  - `examples/figures/prototype_figure.tiff`（300 dpi 原图，体积大，托管在 Release `figure-samples-v1`，不入库）
 - 测试结果：`31 passed`，Python 3.14.3，虚拟环境 `.venv`
 - 验收结果：
   - Python 引擎实现全部 V1 方法，并与 `scipy`/`statsmodels` 参考值一致。
