@@ -1,0 +1,85 @@
+protocols:
+  - id: table1_clinical_v1
+    version: 1
+    method: table_one
+    assumptions:
+      observations_independent: true
+      normality_checked: true
+      variance: not_applicable
+    posthoc: none
+    alpha: 0.05
+    missing_policy: complete_case
+    effect_size: none
+    description: 临床基线特征表（Table 1）：按分组自动识别连续/分类变量，正态性判定后输出均值±标准差或中位数(四分位数)/频数(%)及组间比较P值。
+    parameters:
+      category: 基线描述
+      title_zh: 临床基线特征表（Table 1）
+      dual_engine: false
+
+  - id: auto_group_comparison_v1
+    version: 1
+    method: auto_group_comparison
+    assumptions:
+      observations_independent: true
+      normality_checked: true
+      variance: not_applicable
+    posthoc: none
+    alpha: 0.05
+    missing_policy: complete_case
+    effect_size: auto
+    description: 两组/多组定量资料自动防呆比较：强制前置Shapiro-Wilk正态性与Levene方差齐性检验，自动分流至Student t / Welch t / Mann-Whitney U / ANOVA+Tukey / Kruskal-Wallis+Dunn并输出决策依据。
+    parameters:
+      category: 组间比较
+      title_zh: 定量资料自动防呆比较
+      dual_engine: true
+
+  - id: chi_square_fisher_v1
+    version: 1
+    method: chi_square_fisher
+    assumptions:
+      observations_independent: true
+      normality_checked: false
+      variance: not_applicable
+    posthoc: none
+    alpha: 0.05
+    missing_policy: complete_case
+    effect_size: cramers_v
+    description: 分类资料列联表检验：按样本量与理论频数自动切换Pearson卡方、连续性校正卡方或Fisher精确检验，输出Cramér's V。
+    parameters:
+      category: 分类检验
+      title_zh: 卡方 / Fisher 精确检验
+      dual_engine: true
+
+  - id: auto_correlation_v1
+    version: 1
+    method: auto_correlation
+    assumptions:
+      observations_independent: true
+      normality_checked: true
+      variance: not_applicable
+    posthoc: none
+    alpha: 0.05
+    missing_policy: complete_case
+    effect_size: auto
+    description: 双变量相关性自动选择分析：先对两变量执行正态性检验，自动分流至Pearson积矩相关或Spearman秩相关。
+    parameters:
+      category: 相关与回归
+      title_zh: 自动相关分析（Pearson/Spearman）
+      dual_engine: true
+
+  - id: logistic_regression_v1
+    version: 1
+    method: logistic_regression
+    assumptions:
+      observations_independent: true
+      normality_checked: false
+      variance: not_applicable
+    posthoc: none
+    alpha: 0.05
+    missing_policy: complete_case
+    effect_size: odds_ratio
+    description: 二元Logistic回归分析：计算回归系数β、标准误、Wald z、P值、OR值及其置信区间（CI）与模型拟合指标。
+    parameters:
+      category: 相关与回归
+      title_zh: 二元 Logistic 回归
+      dual_engine: true

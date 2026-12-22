@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ClinVeriStat in your research, please cite this repository."
+title: "ClinVeriStat (循证数核临床科研统计交叉验证系统)"
+abstract: >-
+  Protocol-constrained LLM planning and Python/R dual-engine cross-validated
+  clinical research statistics platform with local privacy isolation, audit
+  trails, Chinese Medical Association three-line tables, and publication figures.
+authors:
+  - name: "ClinVeriStat Contributors"
+date-released: "2026-12-21"
+version: "1.2.0"
+license: "MIT"
+repository-code: "https://github.com/flupke91/ClinVeriStat"
+keywords:
+  - clinical-statistics
+  - reproducibility
+  - cross-engine-validation
+  - llm-planning
+  - R
+  - Python

@@ -1,0 +1,20 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "SoftwareSourceCode",
+  "identifier": "ClinVeriStat",
+  "name": "ClinVeriStat",
+  "description": "Protocol-constrained LLM planning and Python/R dual-engine cross-validated clinical research statistics platform with local privacy isolation, audit trails, three-line tables, and publication figures.",
+  "version": "1.2.0",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/flupke91/ClinVeriStat",
+  "dateCreated": "2026-08-06",
+  "dateModified": "2026-12-21",
+  "programmingLanguage": ["Python", "R", "TypeScript"],
+  "keywords": ["clinical-statistics", "reproducibility", "cross-engine-validation", "LLM"],
+  "author": [
+    {
+      "@type": "Organization",
+      "name": "ClinVeriStat Contributors"
+    }
+  ]
+}

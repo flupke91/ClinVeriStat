@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "clinveristat"
+version = "1.2.0"
+description = "Protocol-constrained LLM planning and Python/R dual-engine cross-validated clinical research statistics platform"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Bio-Informatics",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "PyYAML>=6.0",
+    "pydantic>=2.7",
+    "numpy>=1.26",
+    "pandas>=2.2",
+    "scipy>=1.13",
+    "statsmodels>=0.14",
+    "scikit-posthocs>=0.9",
+]
+
+[project.optional-dependencies]
+figure = [
+    "matplotlib>=3.8",
+    "seaborn>=0.13",
+    "statannotations>=0.6",
+    "SciencePlots>=2.0",
+]
+test = [
+    "pytest>=8",
+    "hypothesis>=6",
+]
+mcp = [
+    "mcp>=1.0",
+]
+web = [
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "python-multipart>=0.0.9",
+    "python-dotenv>=1.0",
+]
+clinical = [
+    "python-docx>=1.1",
+    "openpyxl>=3.1",
+    "pyreadstat>=1.2",
+    "openai>=1.40",
+    "httpx>=0.27",
+]
+
+[project.scripts]
+researchstat-mcp = "researchstat.mcp.cli:main"
+clinveristat-web = "researchstat.web.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+researchstat = ["protocols/data/*.yaml", "engine/scripts/*.R"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "."]
+testpaths = ["tests"]
+addopts = "-q"

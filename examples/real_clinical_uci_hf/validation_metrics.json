@@ -1,0 +1,464 @@
+{
+  "generated_at": "2026-12-21T08:27:03.200256+00:00",
+  "software_name": "循证数核临床科研统计交叉验证系统",
+  "software_version": "1.2.0",
+  "python_engine": "3.12.10",
+  "dataset": {
+    "source": "UCI Heart Failure Clinical Records (ID: 519, Chicco & Jurman 2020, CC BY 4.0)",
+    "raw_file": "heart_failure_clinical_records_raw.csv",
+    "raw_sha256": "9c73cea7468ff5d517801ec050fe9993da5912fce4b56f296f8df3b38dd75912",
+    "zh_file": "uci_heart_failure_299_zh.csv",
+    "zh_sha256": "fab6d6c723b78b5a549dfd2bdf5aa9854609d877285b22afc7c99a6f5805d9c5",
+    "n_rows": 299,
+    "n_cols": 14,
+    "death_counts": {
+      "存活": 203,
+      "死亡": 96
+    },
+    "lvef_grade_counts": {
+      "中度减低(30-39%)": 123,
+      "轻度或保留(≥40%)": 117,
+      "重度减低(<30%)": 59
+    },
+    "treat_999_as_missing_default": false
+  },
+  "scenarios": [
+    {
+      "key": "skew_serum_creatinine",
+      "title": "定量资料自动分流：血清肌酐（mg/dL）按随访死亡结局比较",
+      "protocol_id": "auto_group_comparison_v1",
+      "selected_protocol_id": "mann_whitney_u_v1",
+      "selected_method": "mann_whitney_u",
+      "primary_p_value": 1.5809979011834038e-10,
+      "primary_p_text": "<0.001",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 17,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 2.87277542865047e-15,
+        "max_pvalue_abs_diff": 6.203854594147708e-25,
+        "max_diff_text": "连续量最大相对差 2.873e-15 / P 值最大绝对差 6.204e-25",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_creatinine_boxplot/boxplot_figure.png",
+      "docx_path": "outputs/定量比较_血清肌酐_三线表.docx",
+      "methods_section": "比较不同 随访死亡结局 的 血清肌酐_mg_dL 前，强制执行 Shapiro-Wilk 正态性检验 与 Levene 方差齐性检验。至少一组不满足正态分布假设，自动防呆切换为非参数 Mann-Whitney U 检验。采用双侧检验，检验水准 α=0.05。",
+      "results_section": "经自动防呆检验分流，选用 Mann-Whitney U 秩和检验 对不同 随访死亡结局 的 血清肌酐_mg_dL 进行比较。结果显示：U=14190.0，P<0.001（差异具有统计学意义），秩双列相关效应量 r=-0.456。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 17 项数值指标。]"
+    },
+    {
+      "key": "skew_ejection_fraction",
+      "title": "定量资料自动分流：左室射血分数（%）按随访死亡结局比较",
+      "protocol_id": "auto_group_comparison_v1",
+      "selected_protocol_id": "mann_whitney_u_v1",
+      "selected_method": "mann_whitney_u",
+      "primary_p_value": 7.368249168477738e-07,
+      "primary_p_text": "<0.001",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 17,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 3.261893640968387e-15,
+        "max_pvalue_abs_diff": 2.117582368135751e-22,
+        "max_diff_text": "连续量最大相对差 3.262e-15 / P 值最大绝对差 2.118e-22",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_lvef_boxplot/boxplot_figure.png",
+      "docx_path": "outputs/定量比较_左室射血分数_三线表.docx",
+      "methods_section": "比较不同 随访死亡结局 的 左室射血分数_pct 前，强制执行 Shapiro-Wilk 正态性检验 与 Levene 方差齐性检验。至少一组不满足正态分布假设，自动防呆切换为非参数 Mann-Whitney U 检验。采用双侧检验，检验水准 α=0.05。",
+      "results_section": "经自动防呆检验分流，选用 Mann-Whitney U 秩和检验 对不同 随访死亡结局 的 左室射血分数_pct 进行比较。结果显示：U=6311.5，P<0.001（差异具有统计学意义），秩双列相关效应量 r=0.352。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 17 项数值指标。]"
+    },
+    {
+      "key": "age_group_comparison",
+      "title": "定量资料自动分流：年龄按随访死亡结局比较",
+      "protocol_id": "auto_group_comparison_v1",
+      "selected_protocol_id": "mann_whitney_u_v1",
+      "selected_method": "mann_whitney_u",
+      "primary_p_value": 0.0001667518011391951,
+      "primary_p_text": "<0.001",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 17,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 2.0163638731210315e-15,
+        "max_pvalue_abs_diff": 1.0842021724855044e-19,
+        "max_diff_text": "连续量最大相对差 2.016e-15 / P 值最大绝对差 1.084e-19",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_age_boxplot/boxplot_figure.png",
+      "docx_path": "outputs/定量比较_年龄_三线表.docx",
+      "methods_section": "比较不同 随访死亡结局 的 年龄 前，强制执行 Shapiro-Wilk 正态性检验 与 Levene 方差齐性检验。至少一组不满足正态分布假设，自动防呆切换为非参数 Mann-Whitney U 检验。采用双侧检验，检验水准 α=0.05。",
+      "results_section": "经自动防呆检验分流，选用 Mann-Whitney U 秩和检验 对不同 随访死亡结局 的 年龄 进行比较。结果显示：U=12367.0，P<0.001（差异具有统计学意义），秩双列相关效应量 r=-0.269。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 17 项数值指标。]"
+    },
+    {
+      "key": "three_group_lvef_creatinine",
+      "title": "三组临床分层自动分流：LVEF分级 × 血清肌酐（mg/dL）",
+      "protocol_id": "auto_group_comparison_v1",
+      "selected_protocol_id": "kruskal_wallis_dunn_v1",
+      "selected_method": "kruskal_wallis",
+      "primary_p_value": 0.0005591701453404385,
+      "primary_p_text": "<0.001",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 26,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 6.626598090180743e-15,
+        "max_pvalue_abs_diff": 4.5102810375396984e-17,
+        "max_diff_text": "连续量最大相对差 6.627e-15 / P 值最大绝对差 4.510e-17",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_lvef3_creatinine_boxplot/boxplot_figure.png",
+      "docx_path": "outputs/三组分层_LVEF分级_血清肌酐_三线表.docx",
+      "methods_section": "比较不同 LVEF分级 的 血清肌酐_mg_dL 前，强制执行 Shapiro-Wilk 正态性检验 与 Levene 方差齐性检验。至少一组不满足正态分布假设，自动防呆切换为非参数 Kruskal-Wallis H 检验（+ Dunn 事后校正）。采用双侧检验，检验水准 α=0.05。",
+      "results_section": "经自动防呆检验分流，选用 Kruskal-Wallis H 检验（+ Dunn 校正） 对不同 LVEF分级 的 血清肌酐_mg_dL 进行比较。结果显示：H=14.978（df=2），P<0.001（差异具有统计学意义），效应量 ε²=0.050。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 26 项数值指标。]"
+    },
+    {
+      "key": "chi2_hypertension",
+      "title": "分类资料检验：高血压 × 随访死亡结局",
+      "protocol_id": "chi_square_fisher_v1",
+      "selected_protocol_id": "chi2_pearson",
+      "selected_method": "chi_square_fisher",
+      "primary_p_value": 0.17002980205129398,
+      "primary_p_text": "0.1700",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 22,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 2.3588134360559175e-15,
+        "max_pvalue_abs_diff": 4.0245584642661925e-15,
+        "max_diff_text": "连续量最大相对差 2.359e-15 / P 值最大绝对差 4.025e-15",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_hypertension_bar/bar_figure.png",
+      "docx_path": "outputs/分类检验_高血压_死亡结局_三线表.docx",
+      "methods_section": "对 高血压 与 随访死亡结局 构建列联表，核验样本量与理论频数后采用 Pearson 卡方检验 进行组间比较。2×2 四格表总例数 N=299≥40 且最小理论频数 T_min=33.71≥5，满足 Pearson χ² 检验条件。检验水准 α=0.05。",
+      "results_section": "共纳入 299 例有效样本。Pearson 卡方检验 结果显示：χ²=1.883（df=1），P=0.170（差异无统计学意义），效应量 Cramér's V=0.079。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 22 项数值指标。]"
+    },
+    {
+      "key": "chi2_anaemia",
+      "title": "分类资料检验：贫血 × 随访死亡结局",
+      "protocol_id": "chi_square_fisher_v1",
+      "selected_protocol_id": "chi2_pearson",
+      "selected_method": "chi_square_fisher",
+      "primary_p_value": 0.25182944442796323,
+      "primary_p_text": "0.2518",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 22,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 1.860058017566e-15,
+        "max_pvalue_abs_diff": 3.774758283725532e-15,
+        "max_diff_text": "连续量最大相对差 1.860e-15 / P 值最大绝对差 3.775e-15",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_anaemia_bar/bar_figure.png",
+      "docx_path": "outputs/分类检验_贫血_死亡结局_三线表.docx",
+      "methods_section": "对 贫血 与 随访死亡结局 构建列联表，核验样本量与理论频数后采用 Pearson 卡方检验 进行组间比较。2×2 四格表总例数 N=299≥40 且最小理论频数 T_min=41.42≥5，满足 Pearson χ² 检验条件。检验水准 α=0.05。",
+      "results_section": "共纳入 299 例有效样本。Pearson 卡方检验 结果显示：χ²=1.313（df=1），P=0.252（差异无统计学意义），效应量 Cramér's V=0.066。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 22 项数值指标。]"
+    },
+    {
+      "key": "logistic_death",
+      "title": "多因素二元 Logistic 回归：随访死亡结局独立危险因素",
+      "protocol_id": "logistic_regression_v1",
+      "selected_protocol_id": "logistic_regression_v1",
+      "selected_method": "logistic_regression",
+      "primary_p_value": null,
+      "primary_p_text": "—",
+      "cross_engine": {
+        "supported": true,
+        "passed": true,
+        "total_comparisons": 83,
+        "failed_count": 0,
+        "max_continuous_rel_diff": 2.553407953380052e-10,
+        "max_pvalue_abs_diff": 1.439959262938828e-13,
+        "max_diff_text": "连续量最大相对差 2.553e-10 / P 值最大绝对差 1.440e-13",
+        "python_version": "3.12.10",
+        "r_version": "4.6.2",
+        "failed_details": []
+      },
+      "figure_png": "outputs/fig_logistic_forest/forest_figure.png",
+      "docx_path": "outputs/多因素Logistic回归_死亡结局_三线表.docx",
+      "methods_section": "以 随访死亡结局（死亡=1，存活=0）为因变量，纳入 年龄、左室射血分数_pct、血清肌酐_mg_dL、血钠_mEq_L、高血压、贫血 构建二元 Logistic 回归模型，计算偏回归系数（β）、标准误（SE）、Wald z 值、优势比（OR）及其 95% 置信区间（95% CI）。分类协变量参照水平设定为：高血压=否、贫血=否。检验水准 α=0.05。",
+      "results_section": "模型共纳入 299 例样本（阳性事件 96 例，发生率 32.1%），整体似然比检验 χ²=75.624，P<0.001，AIC=313.72，McFadden R²=0.201。具有统计学意义的关联因素为：年龄（OR=1.052，95% CI：1.026～1.078，P<0.001）；左室射血分数_pct（OR=0.935，95% CI：0.909～0.962，P<0.001）；血清肌酐_mg_dL（OR=1.937，95% CI：1.394～2.690，P<0.001）。 [双引擎交叉验证：Python 与 R 一致性检验通过，共比对 83 项数值指标。]",
+      "odds_ratios": [
+        {
+          "term": "年龄",
+          "coef": 0.05065999095018205,
+          "std_error": 0.012529719651585301,
+          "z": 4.043186308942865,
+          "odds_ratio": 1.0519651547967648,
+          "ci_lower": 1.0264458373556453,
+          "ci_upper": 1.0781189290586537,
+          "p_value": 5.27296878194801e-05
+        },
+        {
+          "term": "左室射血分数_pct",
+          "coef": -0.06720867332325883,
+          "std_error": 0.014351911679708802,
+          "z": -4.682907394021985,
+          "odds_ratio": 0.9350000714061315,
+          "ci_lower": 0.9090657062398457,
+          "ci_upper": 0.9616743075101962,
+          "p_value": 2.8283431252221362e-06
+        },
+        {
+          "term": "血清肌酐_mg_dL",
+          "coef": 0.6609856769872613,
+          "std_error": 0.16765993088850503,
+          "z": 3.942418880196373,
+          "odds_ratio": 1.9367003548726363,
+          "ci_lower": 1.3942801363531774,
+          "ci_upper": 2.6901396403553854,
+          "p_value": 8.066393691340913e-05
+        },
+        {
+          "term": "血钠_mEq_L",
+          "coef": -0.050700033390095434,
+          "std_error": 0.03242999724794011,
+          "z": -1.5633684148189622,
+          "odds_ratio": 0.9505637651609881,
+          "ci_lower": 0.8920245181944609,
+          "ci_upper": 1.0129446592633409,
+          "p_value": 0.11796596485923364
+        },
+        {
+          "term": "高血压_是",
+          "coef": 0.42840871908705913,
+          "std_error": 0.2968023843003685,
+          "z": 1.443414007932979,
+          "odds_ratio": 1.5348132602633153,
+          "ci_lower": 0.8578609421913851,
+          "ci_upper": 2.745959896323816,
+          "p_value": 0.14890388040774633
+        },
+        {
+          "term": "贫血_是",
+          "coef": 0.3050166881610538,
+          "std_error": 0.2879640402697108,
+          "z": 1.0592179769229912,
+          "odds_ratio": 1.3566476427716714,
+          "ci_lower": 0.7715278883532973,
+          "ci_upper": 2.385516913155491,
+          "p_value": 0.2895005197941185
+        }
+      ],
+      "model_fit": {
+        "n": 299,
+        "events": 96,
+        "event_rate": 0.3210702341137124,
+        "aic": 313.72482517506205,
+        "mcfadden_r2": 0.20147648316106992,
+        "llr_stat": 75.62395147908808,
+        "llr_pvalue": 2.855336539807764e-14,
+        "accuracy": 0.7692307692307693
+      }
+    }
+  ],
+  "table1": {
+    "protocol_id": "table1_clinical_v1",
+    "engine_mode": "单引擎汇总（口径/结构已核）",
+    "docx_path": "outputs/Table1_心衰队列基线特征表.docx",
+    "row_count": 26,
+    "rows_summary": [
+      {
+        "variable": "年龄",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 0.0001667518011391951
+      },
+      {
+        "variable": "性别",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.9405034359321561
+      },
+      {
+        "variable": "性别",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "性别",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "贫血",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.25182944442796323
+      },
+      {
+        "variable": "贫血",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "贫血",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "糖尿病",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.973199636063752
+      },
+      {
+        "variable": "糖尿病",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "糖尿病",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "高血压",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.17002980205129392
+      },
+      {
+        "variable": "高血压",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "高血压",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "吸烟",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.8272150738132376
+      },
+      {
+        "variable": "吸烟",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "吸烟",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "肌酸激酶_CPK",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 0.6840400261440358
+      },
+      {
+        "variable": "左室射血分数_pct",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 7.368249168477738e-07
+      },
+      {
+        "variable": "LVEF分级",
+        "var_type": "categorical",
+        "test": null,
+        "p_value": 0.0006328013078718573
+      },
+      {
+        "variable": "LVEF分级",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "LVEF分级",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "LVEF分级",
+        "var_type": "categorical_level",
+        "test": null,
+        "p_value": null
+      },
+      {
+        "variable": "血小板",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 0.4255585098046608
+      },
+      {
+        "variable": "血清肌酐_mg_dL",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 1.5809979011834038e-10
+      },
+      {
+        "variable": "血钠_mEq_L",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 0.00029275574637774727
+      },
+      {
+        "variable": "随访天数",
+        "var_type": "continuous",
+        "test": null,
+        "p_value": 6.85219665413428e-21
+      }
+    ],
+    "methods_section": "采用协议约束统计分析平台（table1_clinical_v1）进行基线特征分析。计量资料先经 Shapiro-Wilk 正态性检验，符合正态分布者以均值±标准差（x̄±s）表示，组间比较采用独立样本 t 检验、Welch t 检验或单因素方差分析；非正态分布者以中位数（四分位数）[M(P25, P75)] 表示，组间比较采用 Mann-Whitney U 或 Kruskal-Wallis H 检验。计数资料以例数（百分比）[n(%)] 表示，组间比较依据理论频数自动选用 Pearson χ²、Yates 连续性校正 χ² 或 Fisher 精确检验。等级（有序分类）资料采用 Mann-Whitney U 或 Kruskal-Wallis H 秩和检验。检验水准 α=0.05。",
+    "results_section": "共纳入有效样本 299 例，分为 死亡组（n=96）、存活组（n=203）。组间比较显示，以下基线特征差异具有统计学意义：年龄（P<0.001）、左室射血分数_pct（P<0.001）、LVEF分级（P<0.001）、血清肌酐_mg_dL（P<0.001）、血钠_mEq_L（P<0.001）、随访天数（P<0.001）。 [引擎校验状态：单引擎汇总（口径/结构已核）；单指标检验可切换至组间比较或列联表协议执行 R 双引擎验证。]"
+  },
+  "r_engine": "4.6.2",
+  "unregistered_design_interception": {
+    "prompt": "基于随访天数做 Kaplan-Meier 生存分析和 Cox 比例风险回归",
+    "status": "needs_more_info",
+    "recommended_protocol_id": null,
+    "source_badge": "规则引擎匹配（未配置大模型 Key）",
+    "rationale_zh": "识别到暂未注册的统计设计【生存分析（Kaplan-Meier / Cox）】，当前 16 项临床协议库不支持该分析，已拦截以避免误用 Table 1 替代。可从下方已支持的临床统计协议中选择替代方案。",
+    "privacy_audit": {
+      "raw_rows_sent": false,
+      "sent_columns": 0,
+      "redacted_sensitive_columns": [],
+      "mode": "offline"
+    },
+    "passed": true
+  },
+  "sentinel_999_protection": {
+    "uci_default_missing_total": 0,
+    "uci_potential_sentinel_warnings": [],
+    "synthetic_999_default_preserved_platelets": 999.0,
+    "synthetic_999_default_preserved_days": 999.0,
+    "synthetic_999_opt_in_cleaned_platelets": true,
+    "synthetic_999_opt_in_cleaned_days": true,
+    "passed": true
+  }
+}
